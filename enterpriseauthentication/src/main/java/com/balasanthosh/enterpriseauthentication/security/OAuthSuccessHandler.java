@@ -39,9 +39,12 @@ public class OAuthSuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
             }
             case "github" -> {
                 name = oAuth2User.getAttribute("name");
+                if (StringUtils.isBlank(name)) {
+                    name = oAuth2User.getAttribute("login");
+                }
                 email = oAuth2User.getAttribute("email");
                 if (StringUtils.isBlank(email)) {
-                    email=name+"@github.com";
+                    email = name+"@github.com";
                 }
             }
             default -> throw new IllegalStateException("Unknown client");
