@@ -16,6 +16,7 @@ public class ResponseCookieService {
         return ResponseCookie.from("refreshToken", refreshToken)
                 .httpOnly(true)
                 .secure(true)
+//                .secure(false) for local
                 .path(path)
                 .maxAge(Duration.ofDays(7))
                 .sameSite("Lax")
@@ -27,6 +28,7 @@ public class ResponseCookieService {
         return ResponseCookie.from("refreshToken", "")
                 .httpOnly(true)
                 .secure(true)
+                //                .secure(false) for local
                 .path(path)
                 .maxAge(0)
                 .sameSite("Lax")
