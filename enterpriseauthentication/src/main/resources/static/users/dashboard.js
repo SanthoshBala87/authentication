@@ -9,7 +9,7 @@ import {
     LOGOUT_API_URL,
 } from "../utilities/applicationproperties.js";
 import {
-    getCsrfToken,
+    getFreshCsrfToken,
     getAccessToken,
     initializeToken,
 } from "../authentication/auth.js";
@@ -35,11 +35,13 @@ async function tokenInitialization() {
     //csrf,access & refresh tokens
     try {
         const isInitialized = await initializeToken();
+        console.log("After initializeToken:", document.cookie);
         if (!isInitialized) {
             showNotification("Something went wrong");
             return;
         }
         await assignProfileDetails();
+        console.log("After initializeToken:", document.cookie);
     } catch (exception) {
         showNotification("Something went wrong");
     }
@@ -75,7 +77,7 @@ logoutButton.addEventListener("click", logoutUser);
 async function logoutUser() {
     try {
         showLoading(logoutButton);
-        const csrfToken = getCsrfToken();
+        const csrfToken = await getFreshCsrfToken();
         const accessToken = getAccessToken();
         if (!csrfToken || !accessToken) {
             hideLoading(logoutButton);
@@ -90,9 +92,9 @@ async function logoutUser() {
             credentials: "include"
         });
         if (!response.ok) {
+            console.log("LOGOUT API FETCH API ERROR", await response.json());
             hideLoading(logoutButton);
-            // showNotification("Something went wrong");
-          alert("Logout unsuccessful");
+            alert("Logout unsuccessful");
             return;
         }
         const data = await response.text();
