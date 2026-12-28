@@ -15,9 +15,9 @@ authorizeWithGithub.addEventListener("click", () => {
 });
 
 function authorizeUsersWithGoogle() {
-     window.location.href = "http://localhost:8080/oauth2/authorization/google";
+     window.location.href = "https://forbital.onrender.com/oauth2/authorization/google";
 }
 
 function authorizeUsersWithGithub() {
-     window.location.href = "http://localhost:8080/oauth2/authorization/github";
+     window.location.href = "https://forbital.onrender.com/oauth2/authorization/github";
 }
