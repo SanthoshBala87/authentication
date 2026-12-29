@@ -57,7 +57,7 @@ public class OAuthSuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
         String refreshToken = refreshTokenService.generateRefreshToken(user);
         ResponseCookie cookie = responseCookieService.createCookie(refreshToken);
         httpServletResponse.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
-//        httpServletResponse.sendRedirect("http://localhost:8080/users/dashboard.html");for local
+//        httpServletResponse.sendRedirect("http://localhost:8080/users/dashboard.html");
         httpServletResponse.sendRedirect("https://forbital.onrender.com/users/dashboard.html");
     }
 

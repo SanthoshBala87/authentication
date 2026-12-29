@@ -16,6 +16,6 @@ public class OAuthFailureHandler extends SimpleUrlAuthenticationFailureHandler {
     @Override
     public void onAuthenticationFailure(@NonNull HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse,@NonNull  AuthenticationException authenticationException) throws IOException {
 //        httpServletResponse.sendRedirect("http://localhost:8080/index.html"); for local
-        httpServletResponse.sendRedirect("https://forbital.onrender.com/index.html?oauth=failed");
+        httpServletResponse.sendRedirect("https://forbital.onrender.com/index.html");
     }
 }
